@@ -28,7 +28,7 @@ jobs:
           git -c http.extraheader="$auth" fetch -q --depth=1 --no-tags origin "+${GITHUB_REF}:refs/remotes/origin/ci"
           git checkout -q --detach refs/remotes/origin/ci
           git log -1 --format='Checked out %H'
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
