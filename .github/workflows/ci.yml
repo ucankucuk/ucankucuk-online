@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # This repository uses SHA-256 object IDs, which actions/checkout does not fetch.
+      - name: Check out repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch -q --depth=1 --no-tags origin "+${GITHUB_REF}:refs/remotes/origin/ci"
+          git checkout -q --detach refs/remotes/origin/ci
+          git log -1 --format='Checked out %H'
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Forbidden content guard (private docs, phone numbers, secrets)
+        run: pnpm guard
+      - name: Lint and format
+        run: pnpm lint
+      - name: Type check
+        run: pnpm check
+      - name: Unit tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: Guard build output
+        run: pnpm guard:dist
+      - name: Install Chromium for browser tests
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser and accessibility tests
+        id: e2e
+        run: pnpm test:e2e
+      - name: Screenshots for review
+        if: ${{ !cancelled() && steps.e2e.conclusion != 'skipped' }}
+        run: node scripts/screenshots.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ github.run_number }}
+          path: |
+            screenshots/
+            playwright-report/
+          retention-days: 14

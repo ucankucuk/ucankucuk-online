@@ -1,0 +1,32 @@
+# --- Private product documents: never committed (see scripts/check-forbidden.mjs) ---
+CLAUDE.md
+CLAUDE.local.md
+private-docs/
+.claude/
+.mcp.json
+.playwright-mcp/
+
+# --- Environment and secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Dependencies and build output ---
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+
+# --- Local design tooling ---
+design-system/
+qa-screenshots/
+_to_delete/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+screenshots/

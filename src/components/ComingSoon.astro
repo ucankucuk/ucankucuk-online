@@ -1,0 +1,219 @@
+---
+/**
+ * Temporary landing page shown until the real content is approved.
+ * Concept "Soldering in progress" chosen by the owner on 2026-12-06.
+ * No analytics, no contact form, no phone number.
+ */
+import { alternatePath, type Locale, t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const other: Locale = locale === "en" ? "tr" : "en";
+---
+
+<main class="soon">
+  <header class="top">
+    <p class="who">
+      <span class="badge" aria-hidden="true">UCK</span>
+      <span>Utku Can Küçük</span>
+    </p>
+    <a class="lang" href={alternatePath(locale)} hreflang={other} lang={other} aria-label={t(locale, "lang.label")}>
+      {t(locale, "lang.switch")}
+    </a>
+  </header>
+
+  <div class="stage">
+    <section class="copy" aria-labelledby="soon-title">
+      <h1 id="soon-title">{t(locale, "soon.title")}</h1>
+      <p>{t(locale, "soon.body")}</p>
+      <nav aria-label={t(locale, "links.label")}>
+        <a href="https://github.com/ucankucuk" rel="me noopener">GitHub ↗</a>
+      </nav>
+    </section>
+
+    <svg class="art" viewBox="0 0 440 340" role="img" aria-labelledby="art-desc">
+      <desc id="art-desc">{t(locale, "soon.art")}</desc>
+      <rect x="20" y="120" width="400" height="190" rx="14" fill="#0D1220" stroke="#1A2236" />
+      <path
+        d="M50 270 H150 V200 H290 V160 H390"
+        fill="none"
+        stroke="#1A2236"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        class="draw"
+        pathLength="1"
+        d="M50 270 H150 V200 H290 V160 H390"
+        fill="none"
+        stroke="#4D8DFF"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="150" cy="270" r="6" fill="#070A12" stroke="#56628A" stroke-width="2" />
+      <circle cx="290" cy="200" r="6" fill="#070A12" stroke="#56628A" stroke-width="2" />
+      <g transform="translate(-32 -25) rotate(-38 318 168)">
+        <rect x="318" y="60" width="16" height="96" rx="5" fill="#131A2C" stroke="#56628A" stroke-width="1.5" />
+        <rect x="321" y="156" width="10" height="22" fill="#8B96AE" />
+        <path d="M321 178 L326 196 L331 178z" fill="#C3CBDD" />
+      </g>
+      <g transform="translate(309 160)">
+        <circle class="spark" r="10" fill="none" stroke="#FFB547" stroke-width="2" />
+        <circle class="spark spark-2" r="6" fill="#FFB547" />
+      </g>
+      <g transform="translate(36 8)">
+        <path d="M32 0 L64 56 H0z" fill="#FFB547" />
+        <path d="M32 18 v19" stroke="#1A1206" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="32" cy="46" r="3" fill="#1A1206" />
+        <text x="0" y="80" fill="#FFB547" font-family="IBM Plex Mono, monospace" font-size="13">HOT SURFACE</text>
+        <text x="0" y="98" fill="#8B96AE" font-family="IBM Plex Mono, monospace" font-size="12"
+          >{t(locale, "soon.warning")}</text
+        >
+      </g>
+    </svg>
+  </div>
+</main>
+
+<style>
+  .soon {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px clamp(20px, 5vw, 72px) 48px;
+  }
+  :global(body) {
+    background-image: radial-gradient(var(--texture-dot) 1.2px, transparent 1.3px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .badge {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    font: 500 11px var(--font-mono);
+    color: var(--accent-ink);
+  }
+  .lang,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .lang:hover,
+  nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding-block: 32px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .copy p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 18px;
+    max-width: 46ch;
+  }
+  nav {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .art {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 5s var(--ease-in-out) infinite;
+  }
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    70%,
+    100% {
+      stroke-dashoffset: 0.18;
+    }
+  }
+  .spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spark 0.9s ease-out infinite;
+  }
+  .spark-2 {
+    animation-delay: -0.45s;
+  }
+  @keyframes spark {
+    0% {
+      opacity: 1;
+      transform: scale(0.4);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .draw,
+    .spark {
+      animation: none;
+    }
+    .draw {
+      stroke-dashoffset: 0.18;
+    }
+  }
+  @media (max-width: 760px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .art {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+</style>
