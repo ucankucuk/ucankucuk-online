@@ -37,7 +37,7 @@ export function t(locale: Locale, key: UiKey): string {
   return ui[locale][key] ?? ui[defaultLocale][key];
 }
 
-/** Path of the same page in the other language (ADR-0004: "/" ↔ "/tr/"). */
+/** Path of the same page in the other language ("/" ↔ "/tr/"). */
 export function alternatePath(locale: Locale): string {
   return locale === "en" ? "/tr/" : "/";
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Guard against publishing private or sensitive material (ADR-0001, NFR security/privacy).
+ * Guard against publishing private or sensitive material.
  *
  *   node scripts/check-forbidden.mjs            # all files tracked by git
  *   node scripts/check-forbidden.mjs --staged   # files staged for commit (pre-commit hook)

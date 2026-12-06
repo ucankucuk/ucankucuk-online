@@ -10,18 +10,16 @@ circuit traces and connected modules.
 
 ## Stack
 
-| Area         | Choice                                                                                     | Decision                                                   |
-| ------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
-| Framework    | [Astro](https://astro.build) static output, React islands only where interaction is needed | [ADR-0002](docs/adr/0002-framework-astro-react-islands.md) |
-| Language     | TypeScript (strict)                                                                        |                                                            |
-| Styling      | Plain CSS with design tokens, self-hosted IBM Plex Sans                                    |                                                            |
-| Languages    | English at `/`, Turkish at `/tr/`, no automatic redirect                                   | [ADR-0004](docs/adr/0004-localized-urls.md)                |
-| Hosting      | GitHub Pages + custom domain, deployed by GitHub Actions                                   | [ADR-0006](docs/adr/0006-hosting-github-pages.md)          |
-| Contact form | Web3Forms (external, free tier)                                                            | [ADR-0007](docs/adr/0007-contact-form-web3forms.md)        |
-| Analytics    | PostHog EU Cloud, loaded only after consent                                                | [ADR-0008](docs/adr/0008-analytics-posthog-eu.md)          |
-| Quality      | Biome, Vitest, Playwright + axe-core                                                       | [ADR-0001](docs/adr/0001-repository-and-workflow.md)       |
-
-All decisions are listed in [docs/adr](docs/adr/README.md).
+| Area         | Choice                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| Framework    | [Astro](https://astro.build) static output, React islands only where interaction is needed |
+| Language     | TypeScript (strict)                                                                        |
+| Styling      | Plain CSS with design tokens, self-hosted IBM Plex Sans                                    |
+| Languages    | English at `/`, Turkish at `/tr/`, no automatic redirect                                   |
+| Hosting      | GitHub Pages + custom domain, deployed by GitHub Actions                                   |
+| Contact form | Web3Forms (external, free tier)                                                            |
+| Analytics    | PostHog EU Cloud, loaded only after consent                                                |
+| Quality      | Biome, Vitest, Playwright + axe-core                                                       |
 
 ## Getting started
 

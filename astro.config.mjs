@@ -3,7 +3,7 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-// ADR-0004: English at "/", Turkish at "/tr/". No automatic language redirect.
+// English at "/", Turkish at "/tr/". No automatic language redirect.
 export default defineConfig({
   site: "https://ucankucuk.com",
   trailingSlash: "ignore",

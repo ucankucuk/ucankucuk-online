@@ -1,6 +1,6 @@
 ## What changed
 
-## Why (requirement / decision)
+## Why (requirement)
 
 ## How it was tested
 
@@ -9,4 +9,4 @@
 - [ ] `pnpm test` and `pnpm test:e2e`
 - [ ] Screenshots attached or available in the CI artifact
 
-## Deviations, known issues, decisions needing owner review
+## Deviations, known issues, items needing owner review

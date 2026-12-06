@@ -9,7 +9,7 @@ describe("i18n", () => {
   it("has no empty strings", () => {
     for (const l of locales) for (const v of Object.values(ui[l])) expect(v.trim()).not.toBe("");
   });
-  it("maps English to / and Turkish to /tr/ (ADR-0004)", () => {
+  it("maps English to / and Turkish to /tr/", () => {
     expect(pathFor("en")).toBe("/");
     expect(pathFor("tr")).toBe("/tr/");
     expect(alternatePath("en")).toBe("/tr/");
