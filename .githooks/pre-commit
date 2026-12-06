@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits that would publish private documents, phone numbers or secrets.
+exec node scripts/check-forbidden.mjs --staged
