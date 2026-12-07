@@ -1,0 +1,991 @@
+{
+  "employers": [
+    {
+      "id": "obss25",
+      "name": "OBSS Teknoloji",
+      "mono": "OB",
+      "from": "2025-07",
+      "to": null,
+      "ind": "payments",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Takasnet & Tokenization",
+        "tr": "Takasnet ve Tokenizasyon"
+      },
+      "clients": ["Garanti BBVA Payment Systems"],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Engineer",
+            "tr": "Kıdemli Yazılım Mühendisi"
+          },
+          "from": "2025-07",
+          "to": null,
+          "sub": {
+            "en": "Consultant at Garanti BBVA Payment Systems",
+            "tr": "Garanti BBVA Ödeme Sistemleri danışmanı"
+          }
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Smart Switch",
+            "tr": "Smart Switch"
+          },
+          "s": {
+            "en": "Picks or suggests the most beneficial card at payment.",
+            "tr": "Ödemede en avantajlı kartı otomatik seçen ya da öneren akış."
+          },
+          "b": {
+            "en": ["BonusFlaş 2.0 mobile screens with React and the ARK framework."],
+            "tr": ["React ve ARK framework ile BonusFlaş 2.0 mobil ekranları."]
+          }
+        },
+        {
+          "n": {
+            "en": "Sign in with BonusFlaş",
+            "tr": "BonusFlaş ile Giriş Yap"
+          },
+          "s": {
+            "en": "Sign-in and sign-up to partner apps with a BonusFlaş identity; first integration: Borusan EnBW Şarj.",
+            "tr": "İş ortağı uygulamalara BonusFlaş kimliğiyle giriş ve üyelik; ilk entegrasyon: Borusan EnBW Şarj."
+          },
+          "b": {
+            "en": ["BonusFlaş 2.0 mobile screens with React and the ARK framework."],
+            "tr": ["React ve ARK framework ile BonusFlaş 2.0 mobil ekranları."]
+          }
+        },
+        {
+          "n": {
+            "en": "Campaign consolidation",
+            "tr": "Kampanya konsolidasyonu"
+          },
+          "s": null,
+          "b": {
+            "en": [
+              "Moved campaign APIs and data from a separate application into the main application that uses them; the old application was retired."
+            ],
+            "tr": [
+              "Ayrı bir uygulamada tutulan kampanya API'lerinin ve verilerinin, kullanıldıkları ana uygulamaya taşınarak konsolide edilmesi; eski uygulamanın kullanımdan kaldırılması."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Child banking",
+            "tr": "Çocuk bankacılığı"
+          },
+          "s": null,
+          "b": {
+            "en": [
+              "gRPC services that let parents perform Masterpass operations (register and remove cards, list merchants) for their children's cards in mobile banking."
+            ],
+            "tr": [
+              "Ebeveynlerin Masterpass işlemlerini (kart kaydetme, silme, üye işyeri listeleme) mobil bankacılıkta çocuklarının kartları için de yapabilmesini sağlayan gRPC servisleri."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "JBoss EAP 8 and Java 21",
+            "tr": "JBoss EAP 8 ve Java 21"
+          },
+          "s": null,
+          "b": {
+            "en": [
+              "javax to jakarta migration; Hibernate 6, Spring 6 and Spring Security 6 upgrades; modules removed from the JDK added as dependencies; library and descriptor updates; move to JUnit 5."
+            ],
+            "tr": [
+              "javax → jakarta geçişi; Hibernate 6, Spring 6 ve Spring Security 6 yükseltmeleri; JDK'dan çıkarılan modüllerin bağımlılık olarak eklenmesi; kütüphane ve descriptor güncellemeleri; JUnit 5'e geçiş."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Performance and security",
+            "tr": "Performans ve güvenlik"
+          },
+          "s": null,
+          "b": {
+            "en": ["Oracle query optimization and remediation of OWASP Top 10 vulnerabilities."],
+            "tr": [
+              "Oracle sorgu optimizasyonları ve OWASP Top 10 kapsamındaki güvenlik açıklarının giderilmesi."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java 21",
+        "JBoss EAP 8",
+        "Spring Boot",
+        "Spring 6",
+        "Spring Security 6",
+        "Hibernate 6",
+        "gRPC",
+        "Oracle",
+        "React",
+        "ARK",
+        "TypeScript",
+        "JUnit 5",
+        "Mockito",
+        "Vitest",
+        "Git",
+        "Maven",
+        "Jenkins",
+        "Dynatrace",
+        "Splunk",
+        "Elasticsearch"
+      ]
+    },
+    {
+      "id": "pozitif",
+      "name": "PozitifTech",
+      "mono": "PT",
+      "from": "2024-10",
+      "to": "2025-07",
+      "ind": "payments",
+      "place": {
+        "en": "Istanbul · remote",
+        "tr": "İstanbul · uzaktan"
+      },
+      "team": {
+        "en": "Posfix",
+        "tr": "Posfix"
+      },
+      "clients": [],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Engineer",
+            "tr": "Kıdemli Yazılım Mühendisi"
+          },
+          "from": "2024-10",
+          "to": "2025-07"
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Posfix",
+            "tr": "Posfix"
+          },
+          "s": {
+            "en": "PozitifTech's Payment Facilitator platform.",
+            "tr": "PozitifTech'in Payment Facilitator platformu."
+          },
+          "b": {
+            "en": [
+              "Bank virtual POS integrations.",
+              "End-of-day batch generation of transaction receipts stored on a Windows file server; replaced a third-party SOAP integration with in-house HTML-template receipt generation.",
+              "A database-backed parameter layer loaded into Caffeine Cache at startup, with an API to refresh the cache at runtime.",
+              "AOP-based user activity logging that records the screens users access in the database.",
+              "APIs for the front-end application and JSF/PrimeFaces screens."
+            ],
+            "tr": [
+              "Banka sanal POS entegrasyonları.",
+              "İşlem dekontlarının gün sonu batch'i ile üretimi ve Windows dosya sunucusunda saklanması; üçüncü taraf SOAP entegrasyonunun yerine şirket içi HTML şablonuyla dekont üretimine geçiş.",
+              "Veritabanı tabanlı, uygulama açılışında Caffeine Cache'e yüklenen parametre altyapısı ve önbelleği çalışma anında yenileyen API.",
+              "Kullanıcıların eriştiği ekranları veritabanına kaydeden AOP tabanlı kullanıcı hareket kaydı.",
+              "Ön yüz için API geliştirmeleri ve JSF/PrimeFaces ekranları."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Spring Batch",
+        "Quartz",
+        "JPA/Hibernate",
+        "MS SQL Server",
+        "Caffeine Cache",
+        "AOP",
+        "REST",
+        "SOAP",
+        "JSF",
+        "PrimeFaces",
+        "Git",
+        "Maven",
+        "Azure DevOps"
+      ]
+    },
+    {
+      "id": "agra",
+      "name": "AGRA Fintech",
+      "mono": "AG",
+      "from": "2024-02",
+      "to": "2024-10",
+      "ind": "fintech",
+      "place": {
+        "en": "Istanbul · hybrid",
+        "tr": "İstanbul · hibrit"
+      },
+      "team": {
+        "en": "FinBind / CreditBarometer",
+        "tr": "FinBind / CreditBarometer"
+      },
+      "clients": [],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Developer",
+            "tr": "Kıdemli Yazılım Geliştirici"
+          },
+          "from": "2024-02",
+          "to": "2024-10"
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "FinBind",
+            "tr": "FinBind"
+          },
+          "s": {
+            "en": "A financial analysis, scoring and product-matching platform for SMEs, accountants and large companies.",
+            "tr": "KOBİ'ler, mali müşavirler ve büyük şirketler için finansal analiz, skorlama ve uygun finansal ürün eşleştirme platformu."
+          },
+          "b": null
+        },
+        {
+          "n": {
+            "en": "CreditBarometer",
+            "tr": "CreditBarometer"
+          },
+          "s": {
+            "en": "A financial analysis platform banks use to assess commercial clients' credit risk through rule-based analysis of e-ledger and tax return data.",
+            "tr": "Bankaların ticari müşterilerinin kredi riskini e-defter ve beyanname verileri üzerinden kural tabanlı analizle değerlendiren mali analiz platformu."
+          },
+          "b": {
+            "en": [
+              "High-performance export of large financial reports to Excel with Apache POI; storage and retrieval of generated files through a purpose-built Ceph client.",
+              "Bank-specific customization of the reclassification and adjustment rules applied to financial statements.",
+              "Bank-specific LDAP authentication integrations and support for multiple databases.",
+              "APIs for the Vue.js front-end application."
+            ],
+            "tr": [
+              "Büyük hacimli finansal raporların Apache POI ile Excel'e performanslı aktarımı; üretilen dosyaların geliştirilen Ceph istemcisiyle saklanması ve erişimi.",
+              "Mali tablolarda uygulanan aktarma ve arındırma kurallarının bankaya göre özelleştirilebilir hale getirilmesi.",
+              "Bankaya özel LDAP kimlik doğrulama entegrasyonları ve farklı veritabanlarıyla çalışabilen yapı.",
+              "Vue.js ön yüz uygulaması için API geliştirmeleri."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "WiLabs",
+        "WiLabs EventBus",
+        "Reactive Programming",
+        "Microservices",
+        "Apache POI",
+        "Ceph",
+        "LDAP",
+        "Vue.js",
+        "YugabyteDB",
+        "PostgreSQL",
+        "Oracle",
+        "PL/SQL",
+        "MS SQL Server",
+        "MySQL",
+        "MongoDB",
+        "Couchbase",
+        "Git",
+        "Maven"
+      ]
+    },
+    {
+      "id": "obss23",
+      "name": "OBSS Teknoloji",
+      "mono": "OB",
+      "from": "2023-09",
+      "to": "2024-02",
+      "ind": "payments",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Takasnet & Network Development",
+        "tr": "Takasnet ve Ağ Geliştirme"
+      },
+      "clients": ["Garanti BBVA Payment Systems"],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Engineer",
+            "tr": "Kıdemli Yazılım Mühendisi"
+          },
+          "from": "2023-09",
+          "to": "2024-02",
+          "sub": {
+            "en": "Consultant at Garanti BBVA Payment Systems",
+            "tr": "Garanti BBVA Ödeme Sistemleri danışmanı"
+          }
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Takasnet ISO 8583 Web Simulator",
+            "tr": "Takasnet ISO 8583 Web Simülatörü"
+          },
+          "s": {
+            "en": "A module in the Takasnet Web Portal where member banks test their own switch systems and run Takasnet certification scenarios.",
+            "tr": "Takasnet Web Portal içinde, üye bankaların kendi switch sistemlerini test edip Takasnet sertifikasyon senaryolarını çalıştırdığı modül."
+          },
+          "b": {
+            "en": [
+              "Socket connectivity between the application and the Takasnet switch.",
+              "Test scenario management (create, update, delete, list) and execution."
+            ],
+            "tr": [
+              "Uygulamanın Takasnet switch'ine soket üzerinden bağlanması.",
+              "Test senaryolarının yönetimi (kaydetme, güncelleme, silme, listeleme) ve çalıştırılması."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "AngularJS",
+        "TypeScript",
+        "Oracle",
+        "ISO 8583",
+        "Socket Programming",
+        "JUnit",
+        "Mockito",
+        "Git",
+        "Maven",
+        "Jenkins"
+      ]
+    },
+    {
+      "id": "moneypay",
+      "name": "MoneyPay",
+      "mono": "MP",
+      "from": "2022-07",
+      "to": "2023-09",
+      "ind": "payments",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Payment Facilitator / Payment Gateway",
+        "tr": "Payment Facilitator / Ödeme Geçidi"
+      },
+      "clients": ["Sipay", "TürkPara"],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Developer",
+            "tr": "Kıdemli Yazılım Geliştirici"
+          },
+          "from": "2022-07",
+          "to": "2023-09"
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Payment Facilitator platform",
+            "tr": "Payment Facilitator platformu"
+          },
+          "s": {
+            "en": "A Payment Facilitator platform built from scratch for MoneyPay, a Migros company.",
+            "tr": "Migros iştiraki MoneyPay için sıfırdan geliştirilen Payment Facilitator platformu."
+          },
+          "b": {
+            "en": [
+              "Bank virtual POS integrations.",
+              "APIs for the back-office application.",
+              "Merchant settlement batch: calculating amounts due and preparing the payment file."
+            ],
+            "tr": [
+              "Banka sanal POS entegrasyonları.",
+              "Back-office uygulaması için API geliştirmeleri.",
+              "Üye işyeri hak ediş batch'i: ödenecek tutarların hesaplanması ve ödeme dosyasının hazırlanması."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Payment application",
+            "tr": "Ödeme uygulaması"
+          },
+          "s": {
+            "en": "The existing payment application running on TürkPara.",
+            "tr": "TürkPara üzerinden çalışan mevcut ödeme uygulaması."
+          },
+          "b": {
+            "en": [
+              "A multi-provider layer that puts SOAP-based TürkPara and REST-based Sipay behind one interface, routing selected customers' payments through Sipay."
+            ],
+            "tr": [
+              "SOAP tabanlı TürkPara ile REST tabanlı Sipay'i ortak bir arayüz arkasında toplayan çoklu sağlayıcı altyapısı; belirli müşterilerin ödemelerinin Sipay üzerinden alınması."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Digital wallet",
+            "tr": "Dijital cüzdan"
+          },
+          "s": null,
+          "b": {
+            "en": ["Deposit and withdrawal services."],
+            "tr": ["Para yatırma ve çekme servisleri."]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "JPA/Hibernate",
+        "PostgreSQL",
+        "Spring Batch",
+        "Quartz",
+        "REST",
+        "SOAP",
+        "Git",
+        "Maven",
+        "Docker",
+        "Azure DevOps"
+      ]
+    },
+    {
+      "id": "finartz",
+      "name": "Finartz",
+      "mono": "FZ",
+      "from": "2020-08",
+      "to": "2022-07",
+      "ind": "payments",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "3D Secure · team lead",
+        "tr": "3D Secure · ekip lideri"
+      },
+      "clients": ["BKM"],
+      "roles": [
+        {
+          "t": {
+            "en": "Software Development Team Lead",
+            "tr": "Yazılım Geliştirme Takım Lideri"
+          },
+          "from": "2022-03",
+          "to": "2022-07",
+          "promo": true
+        },
+        {
+          "t": {
+            "en": "Software Engineer",
+            "tr": "Yazılım Mühendisi"
+          },
+          "from": "2020-08",
+          "to": "2022-03"
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "BKM 3D Secure",
+            "tr": "BKM 3D Secure"
+          },
+          "s": {
+            "en": "The ACS, DS and 3DS Server components of the 3D Secure platform built for BKM.",
+            "tr": "BKM için geliştirilen 3D Secure platformunun ACS, DS ve 3DS Server bileşenleri."
+          },
+          "b": {
+            "en": [
+              "Back-office and call-center applications.",
+              "Merchant registration batch processes for BKM's merchant registry (İKS).",
+              "Sandbox: an animated simulation of the 3D Secure flow for presentations."
+            ],
+            "tr": [
+              "Back-office ve çağrı merkezi uygulamaları.",
+              "BKM İşyeri Kayıt Sistemi (İKS) üye işyeri kayıt batch süreçleri.",
+              "3D Secure akışını animasyonlu simüle eden sunum uygulaması (Sandbox)."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "3D Secure productization",
+            "tr": "3D Secure ürünleştirme"
+          },
+          "s": {
+            "en": "Restructuring the platform for banks and international markets.",
+            "tr": "Platformun bankalar ve yurt dışı satışı için yeniden yapılandırılması."
+          },
+          "b": {
+            "en": [
+              "Consolidated separate applications into one shared codebase.",
+              "Database independence with Hibernate.",
+              "Front-end migration from JSF/PrimeFaces to Vue.js.",
+              "Moved PL/SQL-based Maker-Checker flows to Flowable.",
+              "Migrated authentication from LDAP to Keycloak."
+            ],
+            "tr": [
+              "Ayrı uygulamaların tek ortak kod tabanında birleştirilmesi.",
+              "Hibernate ile veritabanı bağımsızlığı.",
+              "JSF/PrimeFaces'ten Vue.js'e ön yüz geçişi.",
+              "PL/SQL tabanlı Maker-Checker akışlarının Flowable'a taşınması.",
+              "LDAP'tan Keycloak'a kimlik doğrulama geçişi."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Payment Facilitator",
+            "tr": "Payment Facilitator"
+          },
+          "s": {
+            "en": "Finartz's Payment Facilitator product, built for sale (from March 2022).",
+            "tr": "Finartz'ın satış için geliştirdiği Payment Facilitator ürünü (Mart 2022'den itibaren)."
+          },
+          "b": {
+            "en": ["Virtual POS integrations.", "APIs for the back-office application."],
+            "tr": ["Sanal POS entegrasyonları.", "Back-office uygulaması için API geliştirmeleri."]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Spring Batch",
+        "Quartz",
+        "Hibernate",
+        "Oracle",
+        "PostgreSQL",
+        "MySQL",
+        "PL/SQL",
+        "Flowable",
+        "Keycloak",
+        "LDAP",
+        "JSF",
+        "PrimeFaces",
+        "Vue.js",
+        "Next.js",
+        "React",
+        "REST",
+        "Docker",
+        "Jenkins",
+        "Git",
+        "Maven"
+      ]
+    },
+    {
+      "id": "yapikredi",
+      "name": "Yapı Kredi",
+      "mono": "YK",
+      "from": "2019-01",
+      "to": "2020-08",
+      "ind": "banking",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Teller Line Operations and Foreign Trade Applications",
+        "tr": "Gişe İşlemleri ve Dış Ticaret Yazılım Geliştirme"
+      },
+      "clients": [],
+      "roles": [
+        {
+          "t": {
+            "en": "Senior Software Developer",
+            "tr": "Kıdemli Yazılım Geliştirici"
+          },
+          "from": "2019-01",
+          "to": "2020-08"
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Safe-deposit-box digitalization",
+            "tr": "Kiralık kasa dijitalleştirme"
+          },
+          "s": {
+            "en": "Digital approval for safe-deposit-box opening.",
+            "tr": "Kiralık kasa ürün açılışının dijitalleştirilmesi."
+          },
+          "b": {
+            "en": [
+              "Digital approval integration: contract documents on the branch tablet, approval through mobile banking."
+            ],
+            "tr": [
+              "Dijital onay entegrasyonu: sözleşme belgeleri şube tabletinde, onay mobil bankacılık üzerinden."
+            ]
+          }
+        },
+        {
+          "n": {
+            "en": "Other work",
+            "tr": "Diğer görevler"
+          },
+          "s": null,
+          "b": {
+            "en": [
+              "Oracle PL/SQL package for MASAK reporting of cardless ATM cash deposits, requested by internal audit.",
+              "C# Windows Service that parses cash counting machine logs and shows daily counts by denomination in a screen opened from the teller application.",
+              "PL/SQL-based improvements to bank receipt generation."
+            ],
+            "tr": [
+              "İç denetim talebiyle, ATM'den kartsız nakit yatırma işlemlerinin MASAK bildirimi için Oracle PL/SQL paketi.",
+              "Para sayma makinelerinin log dosyalarını ayrıştırıp günlük sayımları küpür ve adet bazında gişe uygulamasında gösteren C# Windows Service.",
+              "Banka dekont üretim süreçlerinde PL/SQL tabanlı geliştirmeler."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring",
+        "Harmoni Framework",
+        "Hibernate",
+        "Oracle",
+        "PL/SQL",
+        "C#",
+        "Windows Service",
+        "AJAX",
+        "Git",
+        "Maven"
+      ]
+    },
+    {
+      "id": "linktera",
+      "name": "Linktera",
+      "mono": "LT",
+      "from": "2018-03",
+      "to": "2019-01",
+      "ind": "banking",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Teller Line Operations and Foreign Trade Applications",
+        "tr": "Gişe İşlemleri ve Dış Ticaret Yazılım Geliştirme"
+      },
+      "clients": ["Yapı Kredi"],
+      "roles": [
+        {
+          "t": {
+            "en": "Software Project Engineer",
+            "tr": "Yazılım Proje Mühendisi"
+          },
+          "from": "2018-03",
+          "to": "2019-01",
+          "sub": {
+            "en": "Consultant at Yapı Kredi",
+            "tr": "Yapı Kredi danışmanı"
+          }
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "Foreign trade operations renewal",
+            "tr": "Dış ticaret operasyonlarının yenilenmesi"
+          },
+          "s": {
+            "en": "Simplifying the foreign trade screens used by branch and head-office operations teams, improving their performance and redesigning the processes.",
+            "tr": "Şube ve merkez operasyon ekiplerinin kullandığı dış ticaret ekranlarının sadeleştirilmesi, performansının artırılması ve süreçlerin baştan tasarlanması."
+          },
+          "b": {
+            "en": [
+              "Rebuilt import (letter of credit issuance, amendments, document payment) and export (advising and confirmation, documentary and open-account collections, advance payments) processes.",
+              "International transfers, SWIFT messaging (MT103, MT700, MT760), file closing and linking.",
+              "DHL integration: a batch job that checks dispatched trade documents twice a day over REST through IBM DataPower and notifies staff by email."
+            ],
+            "tr": [
+              "İthalat (akreditif açılışı, değişiklik, vesaik ödeme) ve ihracat (akreditif ihbar/teyit, vesaik ve mal mukabili, peşin tahsilat) süreçlerinin yeniden geliştirilmesi.",
+              "Yurt dışı transfer, SWIFT mesajlaşması (MT103, MT700, MT760), dosya kapama ve ilişkilendirme işlemleri.",
+              "DHL entegrasyonu: IBM DataPower üzerinden REST ile gönderilen dosyaların durumunu günde iki kez sorgulayıp ilgili kişiye e-posta ile bildiren batch süreci."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        "Java",
+        "Spring",
+        "Harmoni Framework",
+        "Hibernate",
+        "Oracle",
+        "REST",
+        "IBM DataPower",
+        "Git",
+        "Maven"
+      ]
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "mono": "AC",
+      "from": "2017-01",
+      "to": "2018-03",
+      "ind": "banking",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "team": {
+        "en": "Personal Loan Disbursement and Sales Automation",
+        "tr": "Bireysel Kredi Kullandırım ve Satış Otomasyonu"
+      },
+      "clients": ["Yapı Kredi"],
+      "roles": [
+        {
+          "t": {
+            "en": "Application Development Associate",
+            "tr": "Uygulama Geliştirme Uzmanı"
+          },
+          "from": "2017-01",
+          "to": "2018-03",
+          "sub": {
+            "en": "Consultant at Yapı Kredi",
+            "tr": "Yapı Kredi danışmanı"
+          }
+        }
+      ],
+      "work": [
+        {
+          "n": {
+            "en": "SME Boosting",
+            "tr": "SME Boosting"
+          },
+          "s": {
+            "en": "A branch sales platform for selling retail and SME banking products from a single screen, by customer segment and with campaign support.",
+            "tr": "Bireysel ve KOBİ bankacılık ürünlerinin, müşteri segmentine göre tek bir şube ekranından ve kampanya kurgusuyla satışını sağlayan satış platformu."
+          },
+          "b": {
+            "en": [
+              "Product-opening integrations for 10+ retail and commercial products (deposits, cards, loans, cheque books, etc.).",
+              "Digital approval integration across the branch tablet and mobile banking."
+            ],
+            "tr": [
+              "10'dan fazla bireysel ve ticari ürünün (mevduat, kart, kredi, çek karnesi vb.) ürün açılış entegrasyonları.",
+              "Şube tableti ve mobil bankacılık üzerinden çalışan dijital onay entegrasyonu."
+            ]
+          }
+        }
+      ],
+      "tech": ["Java", "Spring", "Harmoni Framework", "Hibernate", "Oracle", "Git", "Maven"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "o1",
+      "emp": "obss25",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2025,
+      "to": null,
+      "ind": "payments",
+      "w": [0],
+      "tech": ["React", "ARK", "TypeScript"]
+    },
+    {
+      "id": "o2",
+      "emp": "obss25",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2025,
+      "to": null,
+      "ind": "payments",
+      "w": [1],
+      "tech": ["React", "ARK", "TypeScript"]
+    },
+    {
+      "id": "o3",
+      "emp": "obss25",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2025,
+      "to": null,
+      "ind": "payments",
+      "w": [2],
+      "tech": ["Java", "Spring Boot", "Oracle"]
+    },
+    {
+      "id": "o4",
+      "emp": "obss25",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2025,
+      "to": null,
+      "ind": "payments",
+      "w": [3],
+      "tech": ["Java", "Spring Boot", "gRPC"]
+    },
+    {
+      "id": "o5",
+      "emp": "obss25",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2025,
+      "to": null,
+      "ind": "payments",
+      "w": [4],
+      "tech": ["Java 21", "JBoss EAP 8", "Spring 6", "Spring Security 6", "Hibernate 6", "JUnit 5"]
+    },
+    {
+      "id": "pz",
+      "emp": "pozitif",
+      "client": null,
+      "from": 2024,
+      "to": 2025,
+      "ind": "payments",
+      "w": [0],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Spring Batch",
+        "Quartz",
+        "MS SQL Server",
+        "Caffeine Cache",
+        "AOP",
+        "JSF",
+        "PrimeFaces"
+      ]
+    },
+    {
+      "id": "ag",
+      "emp": "agra",
+      "client": null,
+      "from": 2024,
+      "to": 2024,
+      "ind": "fintech",
+      "w": [0, 1],
+      "tech": ["Java", "WiLabs", "Apache POI", "Ceph", "LDAP", "Vue.js"]
+    },
+    {
+      "id": "ob",
+      "emp": "obss23",
+      "client": "Garanti BBVA Payment Systems",
+      "from": 2023,
+      "to": 2024,
+      "ind": "payments",
+      "w": [0],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "AngularJS",
+        "TypeScript",
+        "Oracle",
+        "ISO 8583",
+        "Socket Programming"
+      ]
+    },
+    {
+      "id": "m1",
+      "emp": "moneypay",
+      "client": null,
+      "from": 2022,
+      "to": 2023,
+      "ind": "payments",
+      "w": [0],
+      "tech": ["Java", "Spring Boot", "Spring Batch", "Quartz", "PostgreSQL", "REST"]
+    },
+    {
+      "id": "m2",
+      "emp": "moneypay",
+      "client": "Sipay · TürkPara",
+      "from": 2022,
+      "to": 2023,
+      "ind": "payments",
+      "w": [1],
+      "tech": ["Java", "Spring Boot", "REST", "SOAP"]
+    },
+    {
+      "id": "m3",
+      "emp": "moneypay",
+      "client": null,
+      "from": 2022,
+      "to": 2023,
+      "ind": "payments",
+      "w": [2],
+      "tech": ["Java", "Spring Boot", "PostgreSQL"]
+    },
+    {
+      "id": "f1",
+      "emp": "finartz",
+      "client": "BKM",
+      "from": 2020,
+      "to": 2022,
+      "ind": "payments",
+      "w": [0],
+      "tech": ["Java", "Spring Boot", "Spring Batch", "Quartz", "JSF", "PrimeFaces", "Next.js"]
+    },
+    {
+      "id": "f2",
+      "emp": "finartz",
+      "client": null,
+      "from": 2020,
+      "to": 2022,
+      "ind": "payments",
+      "w": [1],
+      "tech": ["Hibernate", "Vue.js", "Flowable", "Keycloak"]
+    },
+    {
+      "id": "f3",
+      "emp": "finartz",
+      "client": null,
+      "from": 2022,
+      "to": 2022,
+      "ind": "payments",
+      "w": [2],
+      "tech": ["Java", "Spring Boot", "REST"]
+    },
+    {
+      "id": "y1",
+      "emp": "yapikredi",
+      "client": null,
+      "from": 2019,
+      "to": 2020,
+      "ind": "banking",
+      "w": [0, 1],
+      "nw": 1,
+      "tech": ["Java", "Harmoni Framework", "PL/SQL", "C#", "Windows Service"]
+    },
+    {
+      "id": "l1",
+      "emp": "linktera",
+      "client": "Yapı Kredi",
+      "from": 2018,
+      "to": 2019,
+      "ind": "banking",
+      "w": [0],
+      "tech": ["Java", "Harmoni Framework", "REST", "IBM DataPower"]
+    },
+    {
+      "id": "a1",
+      "emp": "accenture",
+      "client": "Yapı Kredi",
+      "from": 2017,
+      "to": 2018,
+      "ind": "banking",
+      "w": [0],
+      "tech": ["Java", "Spring", "Harmoni Framework", "Hibernate"]
+    }
+  ],
+  "industries": {
+    "payments": {
+      "en": "Payments",
+      "tr": "Ödeme sistemleri"
+    },
+    "fintech": {
+      "en": "Fintech",
+      "tr": "Fintek"
+    },
+    "banking": {
+      "en": "Banking",
+      "tr": "Bankacılık"
+    }
+  }
+}

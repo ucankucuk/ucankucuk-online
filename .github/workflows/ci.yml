@@ -46,8 +46,13 @@ jobs:
         run: pnpm build
       - name: Guard build output
         run: pnpm guard:dist
-      - name: Install Chromium for browser tests
+      - name: Install Chromium for the PDF CV and browser tests
         run: pnpm exec playwright install --with-deps chromium
+      - name: PDF CV (contact details come from repository variables)
+        env:
+          CV_EMAIL: ${{ vars.CV_EMAIL }}
+          CV_PHONE: ${{ vars.CV_PHONE }}
+        run: pnpm build:cv
       - name: Browser and accessibility tests
         id: e2e
         run: pnpm test:e2e
@@ -61,4 +66,5 @@ jobs:
           path: |
             screenshots/
             playwright-report/
+            dist/cv/
           retention-days: 14
