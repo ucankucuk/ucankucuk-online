@@ -1,0 +1,234 @@
+---
+/**
+ * The one-page portfolio. Static sections render at build time; the career map,
+ * employer dialog and project filters are the CareerExplorer React island.
+ */
+import icons from "../data/icons.json";
+import stack from "../data/stack.json";
+import { privacy } from "../i18n/privacy";
+import { alternatePath, type Locale, t, type UiKey } from "../i18n/ui";
+import CareerExplorer from "./CareerExplorer";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const other: Locale = locale === "en" ? "tr" : "en";
+const k = (key: string) => t(locale, key as UiKey);
+const iconPaths = icons as Record<string, string>;
+const LINKEDIN = "https://www.linkedin.com/in/ucankucuk/";
+const GITHUB = "https://github.com/ucankucuk";
+// Public by design: Web3Forms access keys and PostHog project keys are meant to ship to browsers.
+const WEB3FORMS_KEY = "61473ded-3319-4a7d-97dd-f457bc1fe7d0";
+const POSTHOG_KEY = "phc_q56BiuV6XEXtJK9oEfsg5eUMJoiqCmAerabNXj7FXVbD";
+const p = privacy[locale];
+const formText = {
+  invalid: k("form.invalid"),
+  sending: k("form.sending"),
+  ok: k("form.ok"),
+  err: k("form.err"),
+};
+---
+
+<a class="skip" href="#main">{k("skip")}</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href={locale === "en" ? "/" : "/tr/"}>
+      <span class="mono-badge" style="width:36px;height:36px;font-size:12px" aria-hidden="true">UCK</span>
+      <span>Utku Can Küçük</span>
+    </a>
+    <nav class="nav" aria-label={k("nav.label")}>
+      <a href="#career">{k("nav.career")}</a>
+      <a href="#projects">{k("nav.projects")}</a>
+      <a href="#build">{k("nav.build")}</a>
+      <a href="#stack">{k("nav.stack")}</a>
+      <a href="#education">{k("nav.edu")}</a>
+      <a href="#contact">{k("nav.contact")}</a>
+    </nav>
+    <a class="btn btn-ghost lang-link" href={alternatePath(locale)} hreflang={other} lang={other} aria-label={`${k("lang.switch")} · ${k("lang.label")}`}>
+      {k("lang.switch")}
+    </a>
+    <a class="btn btn-ghost pdf-link" href="#pdf">
+      <span>{k("pdf")}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-label={k("h.lbl")}>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <img class="avatar-m" src="/img/profile.jpg" alt="" width="88" height="88" />
+        <p class="lbl" style="--i:0">{k("h.lbl")}</p>
+        <h1 style="--i:1">Utku Can<br />Küçük</h1>
+        <p class="role" style="--i:2">{k("h.role")}</p>
+        <p class="bio" style="--i:3">{k("h.bio")}</p>
+        <div class="ctas" style="--i:4">
+          <a class="btn btn-solid" href="#career">{k("nav.career")}</a>
+          <a class="btn btn-ghost" href="#projects">{k("nav.projects")}</a>
+        </div>
+      </div>
+      <div class="pkg">
+        <svg class="pkg-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 38 V20"></path><path class="lit" pathLength="1" style="--i:0" d="M50 38 V20"></path>
+          <path d="M40 72 V76 L33 83 H24"></path><path class="lit" pathLength="1" style="--i:1" d="M40 72 V76 L33 83 H24"></path>
+          <path d="M60 72 V76 L67 83 H76"></path><path class="lit" pathLength="1" style="--i:2" d="M60 72 V76 L67 83 H76"></path>
+          <path d="M33 50 H20 L14 44 V34"></path><path d="M67 50 H80 L86 44 V34"></path>
+          <path d="M33 58 H24 L20 54"></path><path d="M67 58 H76 L80 54"></path><path d="M50 72 V92"></path>
+        </svg>
+        <div class="core">
+          <img class="avatar" src="/img/profile.jpg" alt={k("photo.alt")} width="240" height="240" />
+        </div>
+        <div class="tile t2" style="--i:0">
+          <span class="lbl">{k("h.now")}</span><b>{k("h.nowv")}</b><span class="lbl">{k("h.nowsub")}</span>
+        </div>
+        <div class="tile t3" style="--i:1">
+          <span class="lbl">{k("h.exp")}</span><span class="big">~10</span><span class="lbl">{k("h.expsub")}</span>
+        </div>
+        <div class="tile t4" style="--i:2">
+          <span class="lbl">{k("h.contact")}</span>
+          <a href={LINKEDIN}>LinkedIn</a><a href={GITHUB}>GitHub</a><a href="#contact">{k("h.form")}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CareerExplorer client:load locale={locale} />
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div id="build">
+        <div class="sec-head"><h2>{k("about.title")}</h2></div>
+        <div class="about">
+          <p class="about-lead">{k("about.p1")}</p>
+          <div class="about-rest"><p>{k("about.p2")}</p><p>{k("about.p3")}</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stack" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>{k("stack.title")}</h2></div>
+      <div class="stack stack-grid">
+        {
+          stack.map((g) => (
+            <div>
+              <h3>{k(g.key)}</h3>
+              <ul class="chips chips-ic">
+                {g.items.map((x) => (
+                  <li>
+                    {iconPaths[x] ? (
+                      <svg class="ti" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={iconPaths[x]} />
+                      </svg>
+                    ) : (
+                      <svg class="ti ti-gen" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="6" y="6" width="12" height="12" rx="2.5" />
+                        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                      </svg>
+                    )}
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="lbl" style="margin-top:14px">{k("stack.note")}</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap duo">
+      <div id="education">
+        <div class="sec-head"><h2>{k("edu.title")}</h2></div>
+        <div class="edu"><b>{k("edu.deg")}</b><span>{k("edu.where")}</span></div>
+      </div>
+      <div id="contact">
+        <div class="sec-head">
+          <h2>{k("contact.title")}</h2>
+          <p class="sec-lede">{k("contact.lede")}</p>
+        </div>
+        <div class="links" style="margin-bottom:18px">
+          <a class="btn btn-ghost" href={LINKEDIN}>LinkedIn</a>
+          <a class="btn btn-ghost" href={GITHUB}>GitHub</a>
+        </div>
+        <form class="contact" novalidate data-key={WEB3FORMS_KEY} data-msg={JSON.stringify(formText)}>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label><span>{k("form.name")}</span><input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label><span>{k("form.email")}</span><input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label><span>{k("form.msg")}</span><textarea name="message" required maxlength="5000"></textarea></label>
+          <div class="links">
+            <button class="btn btn-solid" type="submit">{k("form.send")}</button>
+            <span class="form-note" data-form-status role="status"></span>
+          </div>
+          <p class="form-note">{k("form.note")}</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pdf" style="padding-top:0">
+    <div class="wrap">
+      <div class="pdfbox">
+        <div class="pdf-thumb" aria-hidden="true"><i class="t"></i><i class="a"></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div>
+        <div>
+          <h2 style="font-size:28px">{k("pdf.title")}</h2>
+          <p class="sec-lede">{k("pdf.lede")}</p>
+          <div class="links" style="margin-top:16px">
+            <a class="btn btn-solid" href="/cv/utku-can-kucuk-cv-en.pdf" download data-cv="en" hreflang="en">{k("pdf.en")}</a>
+            <a class="btn btn-ghost" href="/cv/utku-can-kucuk-cv-tr.pdf" download data-cv="tr" hreflang="tr">{k("pdf.tr")}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Utku Can Küçük · {k("foot")}</span>
+    <span class="foot-links">
+      <a href="#privacy" data-open-priv>{k("priv.link")}</a> · <a href="#" data-consent-reset>{k("priv.prefs")}</a>
+    </span>
+  </div>
+</footer>
+
+<dialog id="priv-dialog" aria-labelledby="priv-title">
+  <div class="dlg-head">
+    <h2 id="priv-title">{p.title}</h2>
+    <button type="button" class="dlg-x" data-close-priv aria-label={k("m.close")}>×</button>
+  </div>
+  <div class="priv">
+    <p class="lbl">{p.updated}</p>
+    {
+      p.body.map(([h, text]) => (
+        <>
+          <h3>{h}</h3>
+          <p>{text}</p>
+        </>
+      ))
+    }
+  </div>
+</dialog>
+
+<div class="consent" role="region" aria-label={k("consent.label")} data-ph-key={POSTHOG_KEY} hidden>
+  <p>{k("consent.text")}</p>
+  <div class="consent-b">
+    <button type="button" class="btn btn-solid" data-consent="yes">{k("consent.yes")}</button>
+    <button type="button" class="btn btn-ghost" data-consent="no">{k("consent.no")}</button>
+    <a href="#privacy" data-open-priv>{k("consent.more")}</a>
+  </div>
+</div>
+
+<script>
+  import "../scripts/ambient";
+  import "../scripts/contact-form";
+  import "../scripts/consent";
+</script>

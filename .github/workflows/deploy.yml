@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       # This repository uses SHA-256 object IDs, which actions/checkout does not fetch.
       - name: Check out repository
@@ -39,6 +39,16 @@ jobs:
       - run: pnpm guard
       - run: pnpm build
       - run: pnpm guard:dist
+      - name: Install Chromium for the PDF CV
+        run: pnpm exec playwright install --with-deps chromium
+      - name: PDF CV (contact details come from repository variables)
+        env:
+          CV_EMAIL: ${{ vars.CV_EMAIL }}
+          CV_PHONE: ${{ vars.CV_PHONE }}
+        run: |
+          pnpm build:cv
+          test -s dist/cv/utku-can-kucuk-cv-en.pdf
+          test -s dist/cv/utku-can-kucuk-cv-tr.pdf
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

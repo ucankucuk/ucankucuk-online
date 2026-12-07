@@ -56,9 +56,17 @@ export function checkPath(path) {
   return FORBIDDEN_PATHS.some((re) => re.test(path)) ? "private or secret file path" : null;
 }
 
+/**
+ * SVG path data (d="M..." in markup, or a JSON string value that is only path data) is long runs
+ * of numbers that can look like phone numbers.
+ */
+const SVG_PATH_DATA = /(\sd=|:\s*)"[Mm][MmLlHhVvCcSsQqTtAaZz0-9\s.,-]*"/g;
+
 export function checkText(text) {
   const problems = [];
-  for (const re of PHONE_PATTERNS) if (re.test(text)) problems.push(`phone-like number (${re})`);
+  const scrubbed = text.replace(SVG_PATH_DATA, '$1""');
+  for (const re of PHONE_PATTERNS)
+    if (re.test(scrubbed)) problems.push(`phone-like number (${re})`);
   for (const re of SECRET_PATTERNS) if (re.test(text)) problems.push(`secret-like token (${re})`);
   return problems;
 }
