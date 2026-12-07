@@ -4,7 +4,7 @@ import { type Locale, pathFor, t } from "../i18n/ui";
 
 interface Props {
   locale: Locale;
-  /** The coming-soon page asks search engines not to index it yet. */
+  /** Pages that search engines should not index (e.g. 404). */
   noindex?: boolean;
 }
 
@@ -31,6 +31,7 @@ const canonical = new URL(pathFor(locale), site).href;
     <meta property="og:title" content={t(locale, "meta.title")} />
     <meta property="og:description" content={t(locale, "meta.description")} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/img/profile.jpg", site).href} />
     <meta property="og:locale" content={locale === "en" ? "en_US" : "tr_TR"} />
   </head>
   <body>
