@@ -112,10 +112,64 @@ test("privacy notice opens from the footer", async ({ page }) => {
   await expect(page.locator("#priv-title")).toHaveText("Gizlilik ve çerezler");
 });
 
-test("contact form validates before sending", async ({ page }) => {
+test("contact form shows an error under each empty field", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.locator("[data-form-status]")).toHaveText(/Please fill in/);
+  for (const [label, text] of [
+    ["Your name", "Please enter your name."],
+    ["Email", "Please enter your email address."],
+    ["Message", "Please write your message."],
+  ]) {
+    const field = page.getByLabel(label, { exact: true });
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await expect(field).toHaveAccessibleDescription(text);
+  }
+  await expect(page.getByLabel("Your name", { exact: true })).toBeFocused();
+  await expect(page.locator("[data-form-status]")).toHaveText(
+    "Please correct the highlighted fields.",
+  );
+});
+
+test("contact form rejects an invalid email in Turkish", async ({ page }) => {
+  await page.goto("/tr/");
+  const email = page.getByLabel("E-posta", { exact: true });
+  await email.fill("ad@ornek");
+  await page.getByRole("button", { name: "Mesajı gönder" }).click();
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#cf-email-err")).toHaveText(/geçerli bir e-posta/);
+  await email.fill("ad@ornek.com");
+  await expect(email).not.toHaveAttribute("aria-invalid");
+  await expect(page.locator("#cf-email-err")).toBeHidden();
+});
+
+test("contact form shows a confirmation after sending", async ({ page }) => {
+  await page.route("https://api.web3forms.com/submit", (route) =>
+    route.fulfill({ json: { success: true } }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your name", { exact: true }).fill("Test Person");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
+  await page.getByLabel("Message", { exact: true }).fill("Hello");
+  await page.waitForTimeout(3100); // the form ignores submissions faster than 3 s
+  await page.getByRole("button", { name: "Send message" }).click();
+  const box = page.locator("[data-form-status]");
+  await expect(box).toBeVisible();
+  await expect(box).toHaveAttribute("data-kind", "ok");
+  await expect(box).toHaveText(/your message was sent/);
+  await expect(page.getByLabel("Message", { exact: true })).toHaveValue("");
+});
+
+test("contact form reports a failed send", async ({ page }) => {
+  await page.route("https://api.web3forms.com/submit", (route) =>
+    route.fulfill({ status: 500, json: { success: false } }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your name", { exact: true }).fill("Test Person");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
+  await page.getByLabel("Message", { exact: true }).fill("Hello");
+  await page.waitForTimeout(3100);
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("[data-form-status]")).toHaveAttribute("data-kind", "err");
 });
 
 test("reduced motion shows the hero without animation", async ({ page }) => {

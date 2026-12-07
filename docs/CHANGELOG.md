@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- Contact form: an error under each empty or invalid field (EN/TR, `aria-invalid` and
+  `aria-describedby`), a stricter email check, and a visible status box for sending, success and
+  failure.
+
 ### Added
 
 - Full bilingual site replacing the temporary page: hero with profile photo, career map

@@ -581,9 +581,11 @@ form.contact {
   display: grid;
   gap: 14px;
 }
-form.contact label {
+form.contact .field {
   display: grid;
   gap: 6px;
+}
+form.contact label {
   font-size: 14px;
   color: var(--muted);
 }
@@ -1564,4 +1566,67 @@ fieldset.seg {
   .top .lang-link {
     margin-left: auto;
   }
+}
+
+/* Contact form validation and result */
+form.contact [aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+.field-err {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--danger);
+}
+.field-err::before {
+  content: "!" / "";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+}
+.field-err[hidden] {
+  display: none;
+}
+.form-alert {
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-left-width: 3px;
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.form-alert:focus {
+  outline: none;
+}
+.form-alert[hidden] {
+  display: none;
+}
+.form-alert[data-kind="ok"] {
+  border-color: var(--ok);
+}
+.form-alert[data-kind="ok"]::before {
+  content: "✓ " / "";
+  color: var(--ok);
+  font-weight: 600;
+}
+.form-alert[data-kind="err"] {
+  border-color: var(--danger);
+}
+.form-alert[data-kind="sending"] {
+  border-color: var(--accent);
+}
+:root {
+  --danger: #ff8f8f;
+  --ok: #6fe0a3;
 }
