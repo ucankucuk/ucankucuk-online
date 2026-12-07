@@ -1,0 +1,110 @@
+[
+  {
+    "key": "g.backend",
+    "items": [
+      "Java",
+      "Go",
+      "C#",
+      "Spring Boot",
+      "Spring Security",
+      "JPA/Hibernate",
+      "JBoss EAP",
+      "Harmoni Framework",
+      "Flowable",
+      "Apache POI"
+    ]
+  },
+  {
+    "key": "g.msg",
+    "items": [
+      "REST",
+      "SOAP",
+      "gRPC",
+      "WebSocket",
+      "Socket Programming",
+      "ISO 8583",
+      "SWIFT",
+      "IBM DataPower",
+      "WiLabs EventBus"
+    ]
+  },
+  {
+    "key": "g.design",
+    "items": ["SOLID", "Design Patterns", "API Design", "System Design", "Integration Design"]
+  },
+  {
+    "key": "g.batch",
+    "items": ["Spring Batch", "Quartz"]
+  },
+  {
+    "key": "g.db",
+    "items": [
+      "Oracle",
+      "PL/SQL",
+      "PostgreSQL",
+      "MS SQL Server",
+      "MySQL",
+      "YugabyteDB",
+      "MongoDB",
+      "Couchbase",
+      "Flyway"
+    ]
+  },
+  {
+    "key": "g.cache",
+    "items": ["Caffeine Cache", "Redis", "Ceph"]
+  },
+  {
+    "key": "g.test",
+    "items": ["JUnit 4/5", "Mockito", "Vitest", "Postman", "SonarQube", "Checkstyle"]
+  },
+  {
+    "key": "g.sec",
+    "items": ["OWASP", "PCI DSS", "Keycloak", "LDAP", "Access Control", "Secure Coding"]
+  },
+  {
+    "key": "g.obs",
+    "items": [
+      "Dynatrace",
+      "Splunk",
+      "Elasticsearch",
+      "Logstash",
+      "Kibana",
+      "Grafana",
+      "Prometheus",
+      "Alertmanager"
+    ]
+  },
+  {
+    "key": "g.fe",
+    "items": [
+      "React",
+      "Next.js",
+      "AngularJS",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Vue.js",
+      "JSF",
+      "PrimeFaces"
+    ]
+  },
+  {
+    "key": "g.dev",
+    "items": [
+      "Git",
+      "Maven",
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Bitbucket",
+      "Docker",
+      "Kubernetes"
+    ]
+  },
+  {
+    "key": "g.doc",
+    "items": ["Jira", "Confluence", "draw.io", "PlantUML", "UML"]
+  }
+]

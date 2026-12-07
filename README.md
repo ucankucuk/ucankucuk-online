@@ -4,9 +4,8 @@ Bilingual (English / Turkish) career portfolio of **Utku Can Küçük**, a backe
 working in banking, payments and fintech. The site presents the career as a processor: a central core,
 circuit traces and connected modules.
 
-> **Status:** under construction. Only a temporary "circuits are still being soldered" page is
-> published at [ucankucuk.com](https://ucankucuk.com). The full site is built in small, reviewed
-> increments.
+> **Status:** first full release: career map, projects, technology stack, contact form, privacy
+> notice with consent banner, and a generated PDF CV in both languages.
 
 ## Stack
 
@@ -29,7 +28,26 @@ Requirements: Node.js (version in `.nvmrc`) and pnpm (version in `package.json`)
 pnpm install          # also enables the pre-commit guard (.githooks)
 pnpm dev              # http://localhost:4321
 pnpm build && pnpm preview
+pnpm build:cv         # PDF CV into dist/cv (needs Chromium; see below)
 ```
+
+### PDF CV
+
+`scripts/build-cv.mjs` renders the print CV (A4, light theme) from the same data as the site
+(`src/data/*.json`, `src/i18n/ui.ts`) with Playwright and writes `dist/cv/utku-can-kucuk-cv-{en,tr}.pdf`.
+The email address and phone number printed in the CV are **not** stored in the repository: they
+come from the `CV_EMAIL` and `CV_PHONE` environment variables (GitHub Actions repository variables
+in CI and deploy). Without them the PDF is built without those two lines.
+
+## Content
+
+| File                   | What it holds                                                    |
+| ---------------------- | ---------------------------------------------------------------- |
+| `src/data/career.json` | Employers, roles, work sections and project cards                |
+| `src/data/stack.json`  | Technology stack groups                                          |
+| `src/data/icons.json`  | Monochrome icon paths from Simple Icons (CC0), only those in use |
+| `src/i18n/ui.ts`       | Interface text in English and Turkish                            |
+| `src/i18n/privacy.ts`  | Privacy notice in English and Turkish                            |
 
 ## Quality checks
 
@@ -41,13 +59,15 @@ pnpm build && pnpm preview
 | `pnpm check`      | Astro and TypeScript type check                                                       |
 | `pnpm test`       | Unit tests (Vitest)                                                                   |
 | `pnpm test:e2e`   | Browser and accessibility tests (Playwright + axe-core, desktop and mobile)           |
+| `pnpm build:cv`   | Generates the PDF CV from the site data                                               |
 
 CI runs all of them on every pull request and uploads review screenshots
 (GitHub Pages has no per-PR preview URLs). Merges to `main` deploy to GitHub Pages.
 
 ## Privacy and content rules
 
-- No phone number anywhere: site, PDF or repository.
+- No phone number or email address on the site or in the repository. The owner's contact details
+  appear only in the PDF CV, injected at build time from repository variables.
 - No private credentials, confidential client material or unapproved personal data.
 - Career facts are never invented; placeholder data is clearly labelled and never published.
 - Analytics stays off until the visitor consents; form contents never reach analytics.
@@ -56,4 +76,4 @@ CI runs all of them on every pull request and uploads review screenshots
 
 Source code: [Apache-2.0](LICENSE). Personal content, photos, the CV/portfolio PDF and third-party
 logos are **not** covered by that license; see [CONTENT-NOTICE.md](CONTENT-NOTICE.md).
-Fonts: IBM Plex, SIL Open Font License 1.1.
+Fonts: IBM Plex, SIL Open Font License 1.1. Technology icons: [Simple Icons](https://simpleicons.org), CC0 1.0.
