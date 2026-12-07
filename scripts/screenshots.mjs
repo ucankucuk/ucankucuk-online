@@ -22,6 +22,8 @@ const browser = await chromium.launch({
 try {
   for (const [vpName, viewport] of viewports) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });
+    // Keep the consent banner out of review screenshots.
+    await page.addInitScript(() => localStorage.setItem("cc-consent", "no"));
     for (const [name, path] of routes) {
       await page.goto(`http://localhost:4322${path}`);
       await page.emulateMedia({ reducedMotion: "reduce" });

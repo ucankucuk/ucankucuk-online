@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:cv": "node scripts/build-cv.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "biome check .",
