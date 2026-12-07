@@ -28,6 +28,10 @@ const formText = {
   sending: k("form.sending"),
   ok: k("form.ok"),
   err: k("form.err"),
+  nameEmpty: k("err.name"),
+  emailEmpty: k("err.email.empty"),
+  emailBad: k("err.email"),
+  msgEmpty: k("err.msg"),
 };
 ---
 
@@ -161,12 +165,24 @@ const formText = {
         </div>
         <form class="contact" novalidate data-key={WEB3FORMS_KEY} data-msg={JSON.stringify(formText)}>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label><span>{k("form.name")}</span><input name="name" autocomplete="name" required maxlength="100" /></label>
-          <label><span>{k("form.email")}</span><input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
-          <label><span>{k("form.msg")}</span><textarea name="message" required maxlength="5000"></textarea></label>
+          <div class="field">
+            <label for="cf-name">{k("form.name")}</label>
+            <input id="cf-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="cf-name-err" />
+            <p class="field-err" id="cf-name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">{k("form.email")}</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err" />
+            <p class="field-err" id="cf-email-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-message">{k("form.msg")}</label>
+            <textarea id="cf-message" name="message" required maxlength="5000" aria-describedby="cf-message-err"></textarea>
+            <p class="field-err" id="cf-message-err" hidden></p>
+          </div>
+          <div class="form-alert" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
           <div class="links">
             <button class="btn btn-solid" type="submit">{k("form.send")}</button>
-            <span class="form-note" data-form-status role="status"></span>
           </div>
           <p class="form-note">{k("form.note")}</p>
         </form>
